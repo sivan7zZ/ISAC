@@ -1,0 +1,95 @@
+{
+  "source_path": "output/example/inputs/scene",
+  "input_ply": "data/example/point_cloud.ply",
+  "shared_metadata": "output/example/inputs/shared",
+  "resolution": 1,
+  "cpu_threads": 8,
+  "legacy_structure_roi_dir": "output/example/inputs/structure/roi",
+  "preserve_v3_losses": true,
+  "recovery_losses": {
+    "instance_roi": 0.02,
+    "instance_edge": 0.0,
+    "boundary": 0.01,
+    "thin": 0.005
+  },
+  "instance_protection": {
+    "enabled": true,
+    "association_threshold": 0.15,
+    "instance_confidence_threshold": 0.55,
+    "min_instance_gaussians": 8,
+    "base_keep_ratio": 0.005,
+    "max_keep_ratio": 0.03,
+    "fragility_beta": 0.015
+  },
+  "boundary_protection": {
+    "enabled": true,
+    "boundary_threshold": 0.55,
+    "mode": "none"
+  },
+  "topology_protection": {
+    "enabled": true,
+    "knn": 12,
+    "linearity_threshold": 0.85,
+    "direction_threshold": 0.7,
+    "distance_multiplier": 2.5
+  },
+  "adaptive_compression": {
+    "enabled": false,
+    "initial_prune_ratio": 0.2,
+    "min_prune_ratio": 0.08,
+    "max_prune_ratio": 0.3,
+    "min_recovery_steps": 200,
+    "max_recovery_steps": 800,
+    "convergence_window": 50,
+    "convergence_threshold": 0.005,
+    "final_recovery_steps": 1500,
+    "max_rounds": 60
+  },
+  "gaussian_merging": {
+    "enabled": true,
+    "knn": 8,
+    "max_fraction": 0.01,
+    "distance_factor": 0.5,
+    "scale_ratio": 1.5,
+    "sh_threshold": 0.05
+  },
+  "budget_reallocation": {
+    "enabled": true,
+    "reserve_ratio": 0.02,
+    "hard_region_threshold": 0.01,
+    "removed_pool_rounds": 2,
+    "rgb_weight": 1.0,
+    "structure_weight": 1.0
+  },
+  "structure_loss": {
+    "enabled": false,
+    "weight": 0.0
+  },
+  "pruning_target": 231140,
+  "output_root": "output/example/20x",
+  "pruning_score": "pup_continuous_boundary",
+  "compression_schedule": "rir_dpra",
+  "pup_fisher_resolution": 1,
+  "rir_dpra": {
+    "variant": "halving_capped_v1",
+    "extra_round_policy": "continue_halving",
+    "virtual_start": 15000,
+    "virtual_end": 25700,
+    "pruning_start_iter": 15200,
+    "pruning_stop_iter": 23201,
+    "relative_zero_iter": 15700,
+    "relative_pruning_end": 7500,
+    "pruning_interval": 500,
+    "pruning_interval_maximum": 1500,
+    "beta": 0.99,
+    "final_max_prune_ratio": 0.4
+  },
+  "boundary_score": {
+    "sam_weight": 0.4,
+    "depth_weight": 0.3,
+    "rgb_edge_weight": 0.3,
+    "gain": 5.0,
+    "fusion": "log1p"
+  },
+  "continuous_boundary_metadata": "output/example/inputs/continuous_priors/continuous_metadata.npz"
+}
